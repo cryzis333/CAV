@@ -29,30 +29,30 @@ function createNotification(message, type = 'success') {
 }
 
 
-    formReg.addEventListener('submit', async (e) => {
-        e.preventDefault();
+formReg.addEventListener('submit', async (e) => {
+    e.preventDefault();
 
-        const email = regEmail.value;
-        const username = regUsername.value;
-        const password = regPassword.value;
-        const passwordRepeat = regPasswordRepeat.value;
+    const email = regEmail.value;
+    const username = regUsername.value;
+    const password = regPassword.value;
+    const passwordRepeat = regPasswordRepeat.value;
 
-        if (!email.includes('@')) {
-            createNotification('invalid email', 'error');
-        } else if (password !== passwordRepeat) {
-            alert('The password do not match.')
-        } else {
-            const data = {
-                email,
-                username,
-                password
-            };
-            const res = await fetch('/api/register', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data),
-            });
-            if (res.ok) createNotification('registered');
-            else createNotification('registration failed', 'error');
-        }
-    });
+    if (!regEmail.checkValidity()) {
+        createNotification('invalid email', 'error');
+    } else if (password !== passwordRepeat) {
+        createNotification('passwords do not match', 'error');
+    } else {
+        const data = {
+            email,
+            username,
+            password
+        };
+        const res = await fetch('/api/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data),
+        });
+        if (res.ok) createNotification('registered');
+        else createNotification('registration failed', 'error');
+    }
+});
